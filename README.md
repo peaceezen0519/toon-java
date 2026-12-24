@@ -39,9 +39,32 @@ The `java17` branch maintains the 2.0.x line for Java 17 users. It uses [Jackson
 
 ## Installation
 
+### From this copy
+
+Version 3.1.0, with the changes made here, is not on Maven Central. You need Java 21. This puts it in the Maven folder on your computer (`~/.m2`):
+
+```bash
+git clone --branch v3.1.0 https://github.com/peaceezen0519/toon-java
+cd toon-java
+./gradlew publishToMavenLocal
+```
+
+Then add it to your project:
+
+```gradle
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'dev.toonformat:jtoon:3.1.0'
+}
+```
+
 ### Maven Central
 
-JToon is available on Maven Central. Add it to your project using your preferred build tool:
+The original project's version is available on Maven Central. Add it to your project using your preferred build tool:
 
 **Gradle (Groovy DSL):**
 
@@ -99,6 +122,43 @@ user:
   tags[2]: reading,gaming
   active: true
   preferences: []
+```
+
+### Example
+
+```java
+import dev.toonformat.jtoon.JToon;
+import java.time.Instant;
+import java.util.*;
+
+record Reading(String sensor, float value, double change, Date at) {}
+record Report(long id, List<Reading> readings) {}
+
+Date at = Date.from(Instant.parse("2026-03-01T23:30:00Z"));
+Report report = new Report(7, List.of(
+    new Reading("kitchen", 21.7f, 0.2, at),
+    new Reading("garden", 4.1f, Double.NaN, at)));
+
+String toon = JToon.encode(report);
+String json = JToon.decodeToJson(toon);
+```
+
+`toon` is a table, because all readings have the same fields:
+
+```yaml
+id: 7
+readings[2]{sensor,value,change,at}:
+  kitchen,21.7,0.2,"2026-03-01T23:30:00.000Z"
+  garden,4.1,null,"2026-03-01T23:30:00.000Z"
+```
+
+And `json` (line breaks added here):
+
+```json
+{"id":7,"readings":[
+  {"sensor":"kitchen","value":21.7,"change":0.2,"at":"2026-03-01T23:30:00.000Z"},
+  {"sensor":"garden","value":4.1,"change":null,"at":"2026-03-01T23:30:00.000Z"}
+]}
 ```
 
 ## Type Conversions
