@@ -16,6 +16,8 @@ on:
 
 jobs:
   build-and-release:
+    # Maven Central and the version in the README belong to the original project
+    if: github.repository == 'toon-format/toon-java'
     runs-on: ubuntu-22.04
     permissions:
       contents: write
