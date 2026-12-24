@@ -188,7 +188,7 @@ Converts TOON-formatted strings back to Java objects or JSON.
 
 **Returns:**
 
-For `decode`: A Java object (`Map` for objects, `List` for arrays, primitives for scalars, or `null`)
+For `decode`: A Java object (`Map` for objects, `List` for arrays, primitives for scalars, or `null`). Numbers are `Long` or `Double`, and `BigInteger` or `BigDecimal` when they don't fit in those. Numbers of more than 1000 digits stay a `String`.
 
 For `decodeToJson`: A JSON string representation
 

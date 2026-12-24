@@ -241,6 +241,8 @@ Object result = JToon.decode(toon);          // Java objects
 String json  = JToon.decodeToJson(toon);     // JSON string
 ```
 
+Numbers are read as `Long` or `Double`. An integer that doesn't fit in a `Long` is a `BigInteger`, and a number that is too large for a `Double` is a `BigDecimal`. Numbers of more than 1000 digits stay a `String`.
+
 #### Round-Trip
 
 ```java
