@@ -1,3 +1,5 @@
+> **This is a copy of [toon-java](https://github.com/toon-format/toon-java) by the TOON contributors.** Go there for updates, questions and issues.
+
 # JToon – TOON Format for Java
 
 [![Build](https://github.com/toon-format/toon-java/actions/workflows/build.yml/badge.svg)](https://github.com/toon-format/toon-java/actions/workflows/build.yml)
