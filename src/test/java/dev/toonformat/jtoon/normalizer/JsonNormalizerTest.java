@@ -1524,7 +1524,7 @@ class JsonNormalizerTest {
             final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
-            assertFalse(((Optional<?>) result).isEmpty());
+            assertTrue(((Optional<?>) result).isEmpty());
         }
 
         @Test
@@ -1565,15 +1565,15 @@ class JsonNormalizerTest {
         }
 
         @Test
-        @DisplayName("Given Long Max Value, When tryConvertToLong is called, Then Optional is returned")
-        void testLongMaxValueReturnsOptional_whenTryConvertToLong() throws Exception {
+        @DisplayName("Given Long Max Value, When tryConvertToLong is called, Then Optional.empty is returned")
+        void testLongMaxValueReturnsEmpty_whenTryConvertToLong() throws Exception {
             // Given
             final Double input = (double) Long.MAX_VALUE + 1;
             // When
             final Object result = invokePrivateStatic("tryConvertToLong", new Class[]{double.class}, input);
             // Then
             assertInstanceOf(Optional.class, result);
-            assertFalse(((Optional<?>) result).isEmpty());
+            assertTrue(((Optional<?>) result).isEmpty());
         }
 
         @Test

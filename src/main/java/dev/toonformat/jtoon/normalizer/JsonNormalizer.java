@@ -203,7 +203,8 @@ public final class JsonNormalizer {
         if (value != Math.floor(value)) {
             return Optional.empty();
         }
-        if (value > Long.MAX_VALUE || value < Long.MIN_VALUE) {
+        // As a double, Long.MAX_VALUE is 2^63, one more than a long can hold
+        if (value >= Long.MAX_VALUE || value < Long.MIN_VALUE) {
             return Optional.empty();
         }
         final long longVal = (long) value;
