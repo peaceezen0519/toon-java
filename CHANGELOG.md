@@ -6,6 +6,20 @@ This project adheres to Semantic Versioning and follows a Keep a Changelog-like 
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-24
+
+### Fixed
+
+-   **`java.util.Date`:** written as an ISO instant, as the README says. It was only the date, in the time zone of the computer, and the time was lost.
+-   **NaN and infinity in records and other objects:** written as `null`, like everywhere else. `encode` failed on them.
+-   **Floats:** written with their own digits: `0.1f` is `0.1`, not `0.10000000149011612`.
+-   **Big numbers:** `decode` reads an integer that doesn't fit in a `Long` as a `BigInteger` (was a `String`), and a number that is too large for a `Double` as a `BigDecimal` (was infinity). The double 2^63 is no longer changed to `Long.MAX_VALUE`.
+-   **`decodeToJson`:** the message says what is wrong with the input, like that of `decode`.
+
+### Changed
+
+- The tests run on every push and pull request.
+
 ## [3.0.2] - 2026-11-30
 
 ### Fixed
