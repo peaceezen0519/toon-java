@@ -24,7 +24,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
@@ -259,8 +258,7 @@ public final class JsonNormalizer {
             case java.sql.Date date ->
                 formatTemporal(date.toLocalDate(), DateTimeFormatter.ISO_LOCAL_DATE);
             case Time time -> formatTemporal(time.toLocalTime(), DateTimeFormatter.ISO_LOCAL_TIME);
-            case Date date ->
-                StringNode.valueOf(LocalDate.ofInstant(date.toInstant(), ZoneId.systemDefault()).toString());
+            case Date date -> StringNode.valueOf(date.toInstant().toString());
             default -> null;
         };
     }
