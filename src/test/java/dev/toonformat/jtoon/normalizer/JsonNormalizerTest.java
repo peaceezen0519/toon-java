@@ -550,7 +550,7 @@ class JsonNormalizerTest {
             final JsonNode result = JsonNormalizer.normalize(date);
             // Then
             assertTrue(result.isString());
-            assertEquals("2023-10-15", result.asString());
+            assertEquals("2023-10-15T14:30:45.123Z", result.asString());
         }
     }
 
@@ -1468,7 +1468,7 @@ class JsonNormalizerTest {
         }
 
         @Test
-        @DisplayName("Given Date, When tryNormalizeTemporal is called, Then an ISO date StringNode is returned")
+        @DisplayName("Given Date, When tryNormalizeTemporal is called, Then an ISO instant StringNode is returned")
         @SuppressWarnings("JavaUtilDate")
         void givenDate_whenTryNormalizeTemporal_thenIsoStringNode() throws Exception {
             // Given
@@ -1477,7 +1477,7 @@ class JsonNormalizerTest {
             final Object result = invokePrivateStatic("tryNormalizeTemporal", new Class[]{Object.class}, input);
             // Then
             assertInstanceOf(StringNode.class, result);
-            assertEquals("1970-01-21", ((JsonNode) result).asString());
+            assertEquals("1970-01-21T10:06:02.004Z", ((JsonNode) result).asString());
         }
     }
 
