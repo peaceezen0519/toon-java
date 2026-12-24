@@ -3,14 +3,8 @@ name: Build
 on:
   push:
     branches:
-      - main
-      - master
-      - develop
+      - '**'
   pull_request:
-    branches:
-      - main
-      - master
-      - develop
 
 jobs:
   build:
@@ -55,8 +49,11 @@ jobs:
           path: build/reports/tests/test/
           retention-days: 7
 
+      # The push that creates a branch has no earlier commit to compare with,
+      # so its coverage is checked in the pull request's run
       - name: Add coverage to PR
         id: jacoco
+        if: ${{ !github.event.created }}
         uses: madrapps/jacoco-report@v1.8.0
         with:
           paths: ${{ github.workspace }}/build/customJacocoReportDir/test/jacocoTestReport.xml
@@ -67,7 +64,7 @@ jobs:
           update-comment: true
 
       - name: Fail PR if overall coverage is less than 85%
-        if: ${{ steps.jacoco.outputs.coverage-overall < 85.0 }}
+        if: ${{ !github.event.created && steps.jacoco.outputs.coverage-overall < 85.0 }}
         uses: actions/github-script@v9
         with:
           script: |
