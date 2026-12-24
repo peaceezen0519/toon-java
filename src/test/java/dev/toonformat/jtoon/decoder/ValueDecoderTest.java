@@ -338,7 +338,7 @@ class ValueDecoderTest {
         );
 
         // Then
-        assertTrue(ex.getMessage().contains("Failed to convert decoded value to JSON"));
+        assertEquals("Failed to convert decoded value to JSON: Unexpected indentation at line 1", ex.getMessage());
         assertNotNull(ex.getCause());  // original decode() exception is preserved
         assertInstanceOf(IllegalArgumentException.class, ex.getCause());
         assertTrue(ex.getCause().getMessage().contains("Unexpected indentation"));
