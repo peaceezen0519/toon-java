@@ -265,10 +265,6 @@ public final class ValueDecoder {
                 return NULL_LITERAL;
             }
             return MAPPER.writeValueAsString(decoded);
-        } catch (IllegalArgumentException e) {
-            // decode() already threw, or strict-mode structural failure
-            // re-throw with wrapping for consistency
-            throw new IllegalArgumentException("Failed to convert decoded value to JSON", e);
         } catch (Exception e) {
             throw new IllegalArgumentException("Failed to convert decoded value to JSON: " + e.getMessage(), e);
         }
