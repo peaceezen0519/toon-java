@@ -4,6 +4,7 @@ import dev.toonformat.jtoon.util.StringEscaper;
 import dev.toonformat.jtoon.util.StringValidator;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.FloatNode;
 import tools.jackson.databind.node.NumericNode;
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -86,7 +87,11 @@ public final class PrimitiveEncoder {
         // avoiding precision loss from double conversion.
         // BigDecimal.valueOf(double) uses Double.toString which can only
         // represent ~15-17 significant digits.
-        final BigDecimal decimal = value.decimalValue();
+        // A float must not take that way: as a double, 0.1f is
+        // 0.10000000149011612.
+        final BigDecimal decimal = value instanceof FloatNode
+            ? new BigDecimal(Float.toString(value.floatValue()))
+            : value.decimalValue();
         final String plainString = decimal.toPlainString();
 
         // Strip trailing zeros but preserve the number's mathematical value
